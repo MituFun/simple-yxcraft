@@ -11,6 +11,8 @@ else wallpaper.addEventListener('load', revealWallpaper, { once: true });
 
 function updateArticle() {
     const article = document.querySelector('.article-panel:target, .article-panel:has(:target)');
+    if (article === previousArticle) return;
+
     for (const link of articleLinks) {
         if (link.hash === '#' + article?.id) {
             link.setAttribute('aria-current', 'location');
@@ -28,6 +30,8 @@ function updateArticle() {
     previousArticle = article;
 }
 
+// Let the browser finish initial fragment navigation before moving focus.
+window.addEventListener('pageshow', () => requestAnimationFrame(updateArticle));
 window.addEventListener('hashchange', updateArticle);
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && previousArticle) location.hash = '';
@@ -37,5 +41,3 @@ document.addEventListener('click', event => {
         location.hash = '';
     }
 });
-
-updateArticle();
