@@ -1,58 +1,53 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
     <title>Yuxin Craft</title>
     <meta charset="utf-8">
     <!--<script defer src="https://admin.mitufun.top/script.js" data-website-id="793c147c-0694-4fe9-8c95-9274f57e7946"></script>-->
-    <link rel="icon" href="images/icon.png" type="image/xicon">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="images/icon.png" type="image/png">
+    <link rel="preload" href="assets/fonts/source-serif-4-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script defer src="assets/js/site.js"></script>
 </head>
-<body class="is-preload">
-    <script src="assets/js/mouse-click.js"></script>
-    <!-- Wrapper -->
-    <div id="wrapper">
-        <!-- Header -->
-        <header id="header">
-            <div class="logo">
-                <img src="images/icon.png">
-            </div>
-            <div class="content">
-                <div class="inner">
-                    <h1>Yuxin Craft</h1>
-                    <p>一个由 MituFun 和他的朋友们自发自费运行的我的世界服务器</p>
-                </div>
-            </div>
-            <nav>
+<body>
+    <!-- Adapted from Dimension by HTML5 UP (https://html5up.net/dimension), CC BY 3.0 (LICENSE.txt). -->
+    <main class="site-layout">
+        <header class="profile">
+            <h1>Yuxin Craft</h1>
+            <p class="site-description">一个由 MituFun 和他的朋友们自发自费运行的我的世界服务器</p>
+            <nav class="site-nav" aria-label="主要导航">
                 <ul>
-                    <li><a href="#intro">INTRO</a></li>
-                    <li><a href="#rule">RULE</a></li>
-                    <li><a href="#help">HELP</a></li>
-                    <li><a href="#join">JOIN</a></li>
-                    <li><a href="#support">SUPPORT</a></li>
-                    <li><a href="https://yuxincraft.mitufun.top/stats.html">STATS</a></li>
-                    <!--<li><a href="#elements">Elements</a></li>-->
+                    <li><a href="#intro">「INTRO」</a></li>
+                    <li><a href="#rule">「RULE」</a></li>
+                    <li><a href="#help">「HELP」</a></li>
+                    <li><a href="#join">「JOIN」</a></li>
+                    <li><a href="#support">「SUPPORT」</a></li>
                 </ul>
             </nav>
         </header>
-        <!-- Main -->
-        <div id="main" style="display: none;">
+
+        <div class="site-content">
+            <figure class="wallpaper">
+                <img src="images/server-view.jpg" alt="Yuxin Craft 服务器世界俯瞰" width="1920" height="991" fetchpriority="high">
+            </figure>
 
             <!-- Intro -->
-            <article id="intro" style="display: none;">
-                <h2 class="major">INTRO | 关于 Yuxin Craft</h2>
-                <p><span>我们开始于 2022.11.16，建服一开始是为了方便 MituFun 以及其他的朋友联机。目前各方面发展完备，已经进入大后期养老阶段。（由于学业原因暂时停服，但是存档还存着——2024.10.20；高考结束咯，重新开服——2026.6.15）</span></p><p><span>服务器服务端版本是 1.20.4 fabric，你可以使用 1.20.4 版本的任意客户端进入服务器。当然，为了更好的体验，我推荐你下载 </span><a href="#help"><span>帮助</span></a><span> 中提供的模组。</span></p><p><span>我强烈建议你认真阅读完 </span><a href="#rule"><span>规则</span></a><span> 和 </span><a href="#help"><span>帮助</span></a><span> 后再进入服务器，它们能解决你 90% 的问题。</span></p><p><span>如果你想加入我们，请你阅读 </span><a href="#join"><span>加入我们</span></a><span> 中的相关说明。</span></p><h3><a name="技术相关" class="md-header-anchor"></a><span>技术相关</span></h3><p><span>本服务器使用云服务器运营商进行托管，全天候运行。这意味着你可以随时随地加入服务器。</span></p><p>
+            <article class="article-panel" id="intro">
+                <a class="close-link" href="#">Close</a>
+                <h2 class="article-title" tabindex="-1">INTRO | 关于 Yuxin Craft</h2>
+                <p><span>我们开始于 2022.11.16，建服一开始是为了方便 MituFun 以及其他的朋友联机。目前各方面发展完备，已经进入大后期养老阶段。（由于学业原因暂时停服，但是存档还存着——2024.10.20；高考结束咯，重新开服——2026.6.15）</span></p><p><span>服务器服务端版本是 1.20.4 fabric，你可以使用 1.20.4 版本的任意客户端进入服务器。当然，为了更好的体验，我推荐你下载 </span><a href="#help"><span>帮助</span></a><span> 中提供的模组。</span></p><p><span>我强烈建议你认真阅读完 </span><a href="#rule"><span>规则</span></a><span> 和 </span><a href="#help"><span>帮助</span></a><span> 后再进入服务器，它们能解决你 90% 的问题。</span></p><p><span>如果你想加入我们，请你阅读 </span><a href="#join"><span>加入我们</span></a><span> 中的相关说明。</span></p><h3><a id="技术相关"></a><span>技术相关</span></h3><p><span>本服务器使用云服务器运营商进行托管，全天候运行。这意味着你可以随时随地加入服务器。</span></p><p>
                     <span>
                         服务器配置足够当下服务器的运行需求。
                     </span>
                 </p><p><span>服务器有防熊插件，管理员可以轻而易举地查出每个人的一举一动，以保障你的杰作不会被破坏。同时服务器也有生电服务器基础必备模组，这会让你的生存体验得到更近一步的提升。</span></p>
-                <div class="close">Close</div>
             </article>
 
             <!-- Work -->
-            <article id="rule" style="display: none;">
-                <h2 class="major">RULE | 规定与惩罚</h2>
+            <article class="article-panel" id="rule">
+                <a class="close-link" href="#">Close</a>
+                <h2 class="article-title" tabindex="-1">RULE | 规定与惩罚</h2>
                 <ul>
                     <li>
                         <strong><span>不正确地使用机器导致服务器受到影响</span></strong><span>（包括但不限于开完机器不关，不正确地使用导致炸膛等）</span>
@@ -66,41 +61,41 @@
                     </li>
                     <li><span>待完善。</span></li>
                 </ul>
-                <div class="close">Close</div>
             </article>
 
             <!-- About -->
-            <article id="help" style="display: none;">
-                <h2 class="major">HELP | 帮助</h2>
-                <h3><a name="服务器基本信息" class="md-header-anchor"></a><span>服务器基本信息</span></h3><ul><li><span>1.20.4 fabric 服务器，云服务器运行。</span></li><li><span>服务器ip：见群公告</span></li></ul><h3><a name="你需要安装什么" class="md-header-anchor"></a><span>你需要安装什么？</span></h3><ul><li><span>下载 1.20.4 fabric</span></li><li><span>下载模组：</span><a href='files/mods.zip'><span>点我下载</span></a><span>（可选，这意味着你可以直接使用原版未添加任何模组客户端加入服务器）</span></li></ul><h3><a name="如何进入服务器" class="md-header-anchor"></a><span>如何进入服务器？</span></h3><p><span>对于玩家：</span></p><ul><li><span>在群里@一位管理</span></li></ul><p><span>对于管理员：</span></p><ol><li><span>关掉白名单：</span><code>/whitelist off</code></li><li><span>等待进入后打开白名单：</span><code>/whitelist on</code></li><li><span>输入命令：</span><code>/whitelist add [新玩家用户名]</code></li></ol><h3><a name="称号是什么" class="md-header-anchor"></a><span>称号是什么？</span></h3><ul><li><span>写在前面：建立这个制度的初衷在于感谢那些对服务器做出贡献的人，且任何收入都将作为服务器续费的资金</span></li><li><span>[Owner] 服务器拥有者</span></li><li><span>[Admin] (Administrator) 管理员</span></li><li><span>[MVP+] 对服务器捐款超15元</span></li><li><span>[MVP] 对服务器有捐款行为</span></li><li><span>[RICH+] 服务器存钱排行榜前二</span></li><li><span>[RICH] 服务器存钱排行榜前五</span></li><li><span>[SUP]（Supporter）2024.1.12~2024.1.15 23:59 进入主服送的</span></li><li><del><span>[Mod]（Moderator） 管理员</span></del><span> 已移除，改为 [Admin]</span></li></ul><p><span>对于捐款，可以转账给 MituFun，不要发红包，不然容易被别人抢（</span></p><p><span>以下命令介绍的一些约定：</span></p><ul><li><span>[] 所包含的内容是可以是任意字符串，相关提示在中括号内</span></li></ul><h3><a name="假人相关命令" class="md-header-anchor"></a><span>假人相关命令</span></h3><ul><li><p><span>写在前面：假人对服务器性能影响和一个正常玩家相当，</span><strong><span>能不用就不用。</span></strong></p></li><li><p><span>创建假人 </span><code>/player [username] spawn</code></p><p><span>例如输入指令 </span><code>/player nigger spawn</code><span> 将会创建一个名为 </span><code>nigger</code><span> 的假人到你的位置</span></p></li><li><p><span>假人动作（并不常用，可以略过）</span></p><ol><li><span>可视化：准星对准假人，按下右键，可以弹出一个窗口。将鼠标悬浮在选项之上可以看到提示，按照提示打开相应的选项即可。 常用的一些动作这里都有，并不需要指令，指令也麻烦。</span></li><li><span>指令：</span><code>/player [username] [commands]</code><span> 至于 </span><code>[commands]</code><span> 有哪些，你可以在输入完 </span><code>[username]</code><span> 后按下 Tab 键，可以看到指令列表，按照英文即可。</span></li></ol></li><li><p><span>假人钓鱼 右键假人，打开背包。将钓鱼竿放到假人背包中最下面的一行（即假人的快捷栏）。 输入指令 </span><code>/player [username] use</code><span> ，钓鱼竿抛出后，若有鱼上钩则会自动收杆。</span></p></li></ul><h3><a name="传送相关命令" class="md-header-anchor"></a><span>传送相关命令</span></h3><ul><li><code>/back</code><span>-传送到先前的位置。可多次使用</span></li><li><code>/spawn</code><span>-传送至出生点</span></li><li><code>/rtp</code><span>-将您传送到世界上的随机位置，并尝试找到一个非海洋的，安全的着陆点</span></li><li><code>/home [名称]</code><span>-传送到名为[名称]的家中</span></li><li><code>/sethome [名称]</code><span>-设置名为[名称]的家</span></li><li><code>/delhome [名称]</code><span>-删除名为[名称]的家</span></li><li><code>/listhomes [玩家]</code><span>-列出玩家的所有的家</span></li><li><code>/warp [名称]</code><span>-传送到名为[名称]的地标</span></li><li><code>/setwarp [名称]</code><span>-设置名为[名称]的地标 </span><strong><span>仅管理员</span></strong></li><li><code>/delwarp [名称]</code><span>-删除名为[名称]的地标 </span><strong><span>仅管理员</span></strong></li><li><code>/listwarps</code><span>-列出所有地标</span></li><li><code>/tpa [player]</code><span>-请求传送到xxx玩家</span></li><li><code>/tpahere [player]</code><span>-请求玩家传送到你这儿</span></li><li><code>/tpaccept [id]</code><span>-接受请求（将在屏幕上显示一个按钮）</span></li><li><code>/tpadeny [id]</code><span>-拒绝请求（将在屏幕上显示一个按钮）</span></li></ul><h3><a name="交易相关命令" class="md-header-anchor"></a><span>交易相关命令</span></h3><p><span>在这个服务器里，你需要使用钻石兑换货币。</span></p><ul><li><p><span>兑换货币：</span></p><ol><li><span>将你需要兑换为货币的钻石</span><strong><span>全部</span></strong><span>放在背包里</span></li><li><span>输入命令 </span><code>/diamonds deposit</code><span>，这样你背包里</span><strong><span>所有</span></strong><span>的钻石都会被转化为货币</span></li></ol></li><li><p><span>取出钻石：</span></p><ol><li><span>背包留有足够的空间</span></li><li><span>输入命令 </span><code>/diamonds withdraw 数量</code><span> 如果你的余额足够，他将会取出你设定数目的钻石</span></li></ol></li><li><p><span>交易： 输入命令 </span><code>/diamonds send 玩家名 交易额</code><span> 给指定玩家转钱</span></p></li><li><p><span>查看余额： 输入命令 </span><code>/diamonds balance 玩家名</code><span> 即可查询对应玩家的余额</span></p></li><li><p><span>余额榜： 输入命令 </span><code>/diamonds top</code></p></li></ul><h3><a name="其他命令" class="md-header-anchor"></a><span>其他命令</span></h3><ul><li><code>/kickme</code><span>-将自己踢出服务器</span></li><li><code>/trashcan</code><span>-打开垃圾桶</span></li><li><code>/leaderboard</code><span>-显示服务器排行榜，包括死亡次数、游戏时间、跳跃次数等</span></li><li><code>/hat</code><span>-用手举起你想戴在头上的物品后，输入这个命令后将会成为你的帽子</span></li><li><code>/nick 名称</code><span>-更改聊天中的昵称</span></li></ul>
-                <div class="close">Close</div>
+            <article class="article-panel" id="help">
+                <a class="close-link" href="#">Close</a>
+                <h2 class="article-title" tabindex="-1">HELP | 帮助</h2>
+                <h3><a id="服务器基本信息"></a><span>服务器基本信息</span></h3><ul><li><span>1.20.4 fabric 服务器，云服务器运行。</span></li><li><span>服务器ip：见群公告</span></li></ul><h3><a id="你需要安装什么"></a><span>你需要安装什么？</span></h3><ul><li><span>下载 1.20.4 fabric</span></li><li><span>下载模组：</span><a href='files/mods.zip'><span>点我下载</span></a><span>（可选，这意味着你可以直接使用原版未添加任何模组客户端加入服务器）</span></li></ul><h3><a id="如何进入服务器"></a><span>如何进入服务器？</span></h3><p><span>对于玩家：</span></p><ul><li><span>在群里@一位管理</span></li></ul><p><span>对于管理员：</span></p><ol><li><span>关掉白名单：</span><code>/whitelist off</code></li><li><span>等待进入后打开白名单：</span><code>/whitelist on</code></li><li><span>输入命令：</span><code>/whitelist add [新玩家用户名]</code></li></ol><h3><a id="称号是什么"></a><span>称号是什么？</span></h3><ul><li><span>写在前面：建立这个制度的初衷在于感谢那些对服务器做出贡献的人，且任何收入都将作为服务器续费的资金</span></li><li><span>[Owner] 服务器拥有者</span></li><li><span>[Admin] (Administrator) 管理员</span></li><li><span>[MVP+] 对服务器捐款超15元</span></li><li><span>[MVP] 对服务器有捐款行为</span></li><li><span>[RICH+] 服务器存钱排行榜前二</span></li><li><span>[RICH] 服务器存钱排行榜前五</span></li><li><span>[SUP]（Supporter）2024.1.12~2024.1.15 23:59 进入主服送的</span></li><li><del><span>[Mod]（Moderator） 管理员</span></del><span> 已移除，改为 [Admin]</span></li></ul><p><span>对于捐款，可以转账给 MituFun，不要发红包，不然容易被别人抢（</span></p><p><span>以下命令介绍的一些约定：</span></p><ul><li><span>[] 所包含的内容是可以是任意字符串，相关提示在中括号内</span></li></ul><h3><a id="假人相关命令"></a><span>假人相关命令</span></h3><ul><li><p><span>写在前面：假人对服务器性能影响和一个正常玩家相当，</span><strong><span>能不用就不用。</span></strong></p></li><li><p><span>创建假人 </span><code>/player [username] spawn</code></p><p><span>例如输入指令 </span><code>/player nigger spawn</code><span> 将会创建一个名为 </span><code>nigger</code><span> 的假人到你的位置</span></p></li><li><p><span>假人动作（并不常用，可以略过）</span></p><ol><li><span>可视化：准星对准假人，按下右键，可以弹出一个窗口。将鼠标悬浮在选项之上可以看到提示，按照提示打开相应的选项即可。 常用的一些动作这里都有，并不需要指令，指令也麻烦。</span></li><li><span>指令：</span><code>/player [username] [commands]</code><span> 至于 </span><code>[commands]</code><span> 有哪些，你可以在输入完 </span><code>[username]</code><span> 后按下 Tab 键，可以看到指令列表，按照英文即可。</span></li></ol></li><li><p><span>假人钓鱼 右键假人，打开背包。将钓鱼竿放到假人背包中最下面的一行（即假人的快捷栏）。 输入指令 </span><code>/player [username] use</code><span> ，钓鱼竿抛出后，若有鱼上钩则会自动收杆。</span></p></li></ul><h3><a id="传送相关命令"></a><span>传送相关命令</span></h3><ul><li><code>/back</code><span>-传送到先前的位置。可多次使用</span></li><li><code>/spawn</code><span>-传送至出生点</span></li><li><code>/rtp</code><span>-将您传送到世界上的随机位置，并尝试找到一个非海洋的，安全的着陆点</span></li><li><code>/home [名称]</code><span>-传送到名为[名称]的家中</span></li><li><code>/sethome [名称]</code><span>-设置名为[名称]的家</span></li><li><code>/delhome [名称]</code><span>-删除名为[名称]的家</span></li><li><code>/listhomes [玩家]</code><span>-列出玩家的所有的家</span></li><li><code>/warp [名称]</code><span>-传送到名为[名称]的地标</span></li><li><code>/setwarp [名称]</code><span>-设置名为[名称]的地标 </span><strong><span>仅管理员</span></strong></li><li><code>/delwarp [名称]</code><span>-删除名为[名称]的地标 </span><strong><span>仅管理员</span></strong></li><li><code>/listwarps</code><span>-列出所有地标</span></li><li><code>/tpa [player]</code><span>-请求传送到xxx玩家</span></li><li><code>/tpahere [player]</code><span>-请求玩家传送到你这儿</span></li><li><code>/tpaccept [id]</code><span>-接受请求（将在屏幕上显示一个按钮）</span></li><li><code>/tpadeny [id]</code><span>-拒绝请求（将在屏幕上显示一个按钮）</span></li></ul><h3><a id="交易相关命令"></a><span>交易相关命令</span></h3><p><span>在这个服务器里，你需要使用钻石兑换货币。</span></p><ul><li><p><span>兑换货币：</span></p><ol><li><span>将你需要兑换为货币的钻石</span><strong><span>全部</span></strong><span>放在背包里</span></li><li><span>输入命令 </span><code>/diamonds deposit</code><span>，这样你背包里</span><strong><span>所有</span></strong><span>的钻石都会被转化为货币</span></li></ol></li><li><p><span>取出钻石：</span></p><ol><li><span>背包留有足够的空间</span></li><li><span>输入命令 </span><code>/diamonds withdraw 数量</code><span> 如果你的余额足够，他将会取出你设定数目的钻石</span></li></ol></li><li><p><span>交易： 输入命令 </span><code>/diamonds send 玩家名 交易额</code><span> 给指定玩家转钱</span></p></li><li><p><span>查看余额： 输入命令 </span><code>/diamonds balance 玩家名</code><span> 即可查询对应玩家的余额</span></p></li><li><p><span>余额榜： 输入命令 </span><code>/diamonds top</code></p></li></ul><h3><a id="其他命令"></a><span>其他命令</span></h3><ul><li><code>/kickme</code><span>-将自己踢出服务器</span></li><li><code>/trashcan</code><span>-打开垃圾桶</span></li><li><code>/leaderboard</code><span>-显示服务器排行榜，包括死亡次数、游戏时间、跳跃次数等</span></li><li><code>/hat</code><span>-用手举起你想戴在头上的物品后，输入这个命令后将会成为你的帽子</span></li><li><code>/nick 名称</code><span>-更改聊天中的昵称</span></li></ul>
             </article>
 
             <!-- Contact -->
-            <article id="join" style="display: none;">
-                <h2 class="major">JOIN | 加入我们</h2>
+            <article class="article-panel" id="join">
+                <a class="close-link" href="#">Close</a>
+                <h2 class="article-title" tabindex="-1">JOIN | 加入我们</h2>
                 <p>
                     搜索并添加微信号 M1tuFun，经审核即可加入服务器。
                 </p>
-                <div class="close">Close</div>
             </article>
 
             <!-- Support -->
-            <article id="support" style="display: none;">
-                <h2 class="major">SUPPORT | 赞助我们</h2>
+            <article class="article-panel" id="support">
+                <a class="close-link" href="#">Close</a>
+                <h2 class="article-title" tabindex="-1">SUPPORT | 赞助我们</h2>
                 <p>
                     扫描以下二维码，付款后在微信群中告知 MituFun 你的游戏昵称即可：
                 </p>
-                <img src="images/qrcode.jpg" />
+                <img class="support-image" src="images/qrcode.jpg" alt="赞助二维码" width="828" height="1124">
                 <p>
                     通过此方式你可以获得限定称号 [MVP] 或 [MVP+]，大额赞助可获得专属自定义称号。
                 </p>
-                <div class="close">Close</div>
             </article>
 
             <!-- Elements -->
-            <article id="elements" style="display: none;">
-                <h2 class="major">Elements</h2>
+            <article class="article-panel" id="elements">
+                <a class="close-link" href="#">Close</a>
+                <h2 class="article-title" tabindex="-1">Elements</h2>
 
                 <section>
                     <h3 class="major">Text</h3>
@@ -339,32 +334,13 @@ print 'It took ' + i + ' iterations to sort the deck.';</span></pre>
                         </ul>
                     </form>
                 </section>
-
-                <div class="close">Close</div>
             </article>
 
+            <footer class="site-footer">
+                <p>DEVELOPED AND DESIGNED BY <a href="https://www.mitufun.top">MITUFUN</a></p>
+                <p>© COPYRIGHT © 2022 YUXIN CRAFT. ALL RIGHTS RESERVED.</p>
+            </footer>
         </div>
-
-        <!-- Footer -->
-        <footer id="footer">
-            <p class="copyright">DEVELOPED BY <a href="https://www.mitufun.top">MITUFUN</a>.</p>
-            <p class="copyright"> Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-            <p class="copyright">© COPYRIGHT © 2022 YUXIN CRAFT. ALL RIGHTS RESERVED.</p>
-        </footer>
-
-    </div>
-
-    <!-- BG -->
-    <div id="bg"></div>
-
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/browser.min.js"></script>
-    <script src="assets/js/breakpoints.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="assets/js/main.js"></script>
-
-
-
+    </main>
 </body>
 </html>

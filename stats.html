@@ -1,53 +1,35 @@
 
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yuxin Craft 玩家统计报告</title>
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="icon" href="images/icon.png" type="image/png">
+    <link rel="preload" href="assets/fonts/source-serif-4-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/stats.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <style>
-        body { font-family: 'Segoe UI', sans-serif; margin: 20px; background: #f5f5f5; }
-        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
-        h1 .update-time { font-size: 16px; color: #7f8c8d; font-weight: normal; margin-left: 20px; }
-        .player-selector { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 6px; }
-        .player-selector label { font-weight: bold; }
-        .player-selector select { padding: 8px 12px; font-size: 16px; border-radius: 4px; border: 1px solid #ccc; min-width: 250px; }
-        .player-selector input { padding: 8px 12px; font-size: 16px; border-radius: 4px; border: 1px solid #ccc; min-width: 200px; }
-        .stats-section { margin-top: 30px; }
-        .stats-section h2 { background: #ecf0f1; padding: 8px 15px; border-radius: 4px; color: #2c3e50; cursor: pointer; user-select: none; margin-bottom: 0; }
-        .stats-section h2:hover { background: #d5dbdb; }
-        .stats-section .content { display: block; padding-top: 10px; }
-        .stats-section .content.collapsed { display: none; }
-        .stats-section .content table { width: 100%; }
-        .stats-section .content table td, .stats-section .content table th { padding: 6px 10px; }
-        .dataTables_wrapper .dataTables_filter { float: right; }
-        .no-data { color: #7f8c8d; font-style: italic; }
-        .rank-section { margin-top: 40px; border-top: 2px solid #3498db; padding-top: 20px; }
-        .rank-section .controls { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-bottom: 15px; }
-        .rank-section .controls label { font-weight: bold; }
-        .rank-section .controls select, .rank-section .controls button { padding: 8px 12px; font-size: 16px; border-radius: 4px; border: 1px solid #ccc; }
-        .rank-section .controls button { background: #3498db; color: white; border: none; cursor: pointer; }
-        .rank-section .controls button:hover { background: #2980b9; }
-        #rankTable { width: 100%; }
-        #rankTable th, #rankTable td { padding: 6px 10px; }
-        .rank-table-wrapper { overflow-x: auto; }
-        .toggle-icon { float: right; font-size: 14px; }
-    </style>
 </head>
 <body>
-<div class="container">
-    <h1>📊 Yuxin Craft 玩家统计报告 <span class="update-time">(更新于: 2026-06-24 10:20:29)</span></h1>
+<main class="report">
+    <header class="report-heading">
+        <h1><span class="report-symbol">📊</span> Yuxin Craft <span class="report-title-detail">玩家统计报告</span> <span class="update-time">(更新于: 2026-06-24 10:20:29)</span></h1>
+    </header>
 
     <!-- 玩家选择区 -->
     <div class="player-selector">
-        <label for="playerSelect">选择玩家：</label>
-        <select id="playerSelect"></select>
-        <label for="playerSearch">搜索玩家：</label>
-        <input type="text" id="playerSearch" placeholder="输入名称或 UUID">
+        <div class="field">
+            <label for="playerSelect">选择玩家：</label>
+            <select id="playerSelect"></select>
+        </div>
+        <div class="field">
+            <label for="playerSearch">搜索玩家：</label>
+            <input type="text" id="playerSearch" placeholder="输入名称或 UUID">
+        </div>
     </div>
 
     <!-- 当前玩家统计详情 -->
@@ -56,14 +38,18 @@
     </div>
 
     <!-- 全服排行区 -->
-    <div class="rank-section">
-        <h2>🏆 全服排行</h2>
+    <section class="rank-section" aria-labelledby="rank-heading">
+        <h2 id="rank-heading"><span class="report-symbol">🏆</span> 全服排行</h2>
         <div class="controls">
-            <label for="rankCategory">统计分类：</label>
-            <select id="rankCategory"></select>
-            <label for="rankItem">项目：</label>
-            <select id="rankItem"></select>
-            <button id="updateRankBtn">更新排行</button>
+            <div class="field">
+                <label for="rankCategory">统计分类：</label>
+                <select id="rankCategory"></select>
+            </div>
+            <div class="field">
+                <label for="rankItem">项目：</label>
+                <select id="rankItem"></select>
+            </div>
+            <button id="updateRankBtn" type="button">更新排行</button>
         </div>
         <div class="rank-table-wrapper">
             <table id="rankTable" class="display compact" style="width:100%">
@@ -71,8 +57,8 @@
                 <tbody></tbody>
             </table>
         </div>
-    </div>
-</div>
+    </section>
+</main>
 
 <script>
 // 所有玩家数据（由 Python 注入）
@@ -301,8 +287,8 @@ function renderPlayerStats(player) {
     for (const [catKey, catLabel] of Object.entries(categoryNames)) {
         const items = getCategoryData(stats, catKey);
         html += `<div class="stats-section">`;
-        html += `<h2>${catLabel} <span class="toggle-icon">▶</span></h2>`;
-        html += `<div class="content collapsed">`;  // 默认折叠
+        html += `<h2><button type="button" aria-expanded="false" aria-controls="${catKey}">${catLabel} <span class="toggle-icon" aria-hidden="true">▶</span></button></h2>`;
+        html += `<div class="content" id="${catKey}" hidden>`;
         if (items.length === 0) {
             html += `<p class="no-data">无数据</p>`;
         } else {
@@ -320,18 +306,14 @@ function renderPlayerStats(player) {
     container.innerHTML = html;
 
     // 绑定折叠事件
-    container.querySelectorAll('.stats-section h2').forEach(h2 => {
-        h2.addEventListener('click', function() {
-            const content = this.parentElement.querySelector('.content');
-            if (content) {
-                content.classList.toggle('collapsed');
-                const icon = this.querySelector('.toggle-icon');
-                if (content.classList.contains('collapsed')) {
-                    icon.textContent = '▶';
-                } else {
-                    icon.textContent = '▼';
-                }
-            }
+    container.querySelectorAll('.stats-section button').forEach(button => {
+        const content = document.getElementById(button.getAttribute('aria-controls'));
+        const icon = button.querySelector('.toggle-icon');
+        button.addEventListener('click', () => {
+            const expanded = content.hidden;
+            content.hidden = !expanded;
+            button.setAttribute('aria-expanded', expanded);
+            icon.textContent = expanded ? '▼' : '▶';
         });
     });
 
@@ -445,6 +427,7 @@ function updateRankTable(category, item) {
     table.DataTable({
         paging: true,
         pageLength: 20,
+        lengthMenu: [10, 20, 25, 50, 100],
         searching: true,
         info: true,
         order: [[1, 'desc']],
