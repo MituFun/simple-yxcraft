@@ -43,7 +43,7 @@ input, select, textarea, button { font: inherit; }
     grid-template-columns: minmax(240px, .77fr) minmax(0, 1.23fr);
     align-items: center;
     gap: clamp(40px, 7vw, 112px);
-    min-height: 100svh;
+    min-height: 100dvh;
     max-width: 1312px;
     margin-inline: auto;
     padding-block: clamp(48px, 8.5vh, 88px);
@@ -243,10 +243,12 @@ input, select, textarea, button { font: inherit; }
 @media (max-width: 720px) {
     .site-layout {
         grid-template-columns: minmax(0, 1fr);
+        align-content: start;
         gap: 30px;
-        min-height: auto;
         padding-block: 42px 40px;
     }
+
+    .site-layout:has(.article-panel:target, .article-panel :target) { min-height: auto; }
 
     .profile h1 { font-size: clamp(48px, 11.8vw, 84px); }
     .site-description { margin-block: 20px 25px; }
