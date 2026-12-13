@@ -48,6 +48,8 @@ input, select, textarea, button { font: inherit; }
     pointer-events: none;
 }
 
+body:has(#intro:target, #intro :target) > .scroll-rails { display: none; }
+
 .scroll-rail {
     position: absolute;
     pointer-events: auto;
