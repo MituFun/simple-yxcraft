@@ -185,6 +185,8 @@ input, select, textarea, button { font: inherit; }
     margin-top: 16px;
 }
 
+.site-layout:has(.article-panel:target, .article-panel :target) { padding-block: 0; }
+
 .article-panel {
     max-width: 68ch;
     margin-inline: auto;
@@ -277,7 +279,10 @@ input, select, textarea, button { font: inherit; }
         padding-block: 42px 40px;
     }
 
-    .site-layout:has(.article-panel:target, .article-panel :target) { min-height: auto; }
+    .site-layout:has(.article-panel:target, .article-panel :target) {
+        align-content: safe center;
+        padding-block: 0;
+    }
 
     .profile h1 { font-size: clamp(48px, 11.8vw, 84px); }
     .site-description { margin-block: 20px 25px; }
