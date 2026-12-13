@@ -32,11 +32,40 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 [hidden] { display: none !important; }
 body { margin: 0; padding-inline: var(--gutter); }
 a { color: inherit; text-underline-offset: .22em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 input, select, textarea, button { font: inherit; }
+
+.scroll-rails {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.scroll-rail {
+    position: absolute;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: pointer;
+}
+
+.scroll-thumb {
+    position: absolute;
+    display: block;
+    border-radius: 999px;
+    background: rgb(98 95 85 / 47%);
+    transition: background-color var(--control-transition);
+}
+
+.scroll-rail:is(:hover, [data-dragging]) .scroll-thumb { background: var(--accent); }
+.scroll-rail[data-axis="y"] .scroll-thumb { inset: 0 2px auto 4px; }
+.scroll-rail[data-axis="x"] .scroll-thumb { inset: 4px auto 2px 0; }
 
 .site-layout {
     display: grid;
