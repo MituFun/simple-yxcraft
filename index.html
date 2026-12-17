@@ -5,6 +5,51 @@
     <meta charset="utf-8">
     <!--<script defer src="https://admin.mitufun.top/script.js" data-website-id="793c147c-0694-4fe9-8c95-9274f57e7946"></script>-->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    /* Keep the loading screen independent of the site's fonts and stylesheets. */
+    #page-loading {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        place-content: center;
+        justify-items: center;
+        gap: 16px;
+        background: #f6f4ee;
+        color: #272622;
+        font: 400 24px/1.4 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+    }
+
+    html.page-is-loading #page-loading {
+        display: grid;
+    }
+
+    #page-loading::after {
+        content: "";
+        width: 72px;
+        height: 1px;
+        background: linear-gradient(#545b3f, #545b3f) 0 0 / 24px 1px no-repeat #d6d2c6;
+        animation: page-loading-line 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes page-loading-line {
+        to { background-position: 100% 0; }
+    }
+</style>
+<script>
+    (() => {
+        const root = document.documentElement;
+        root.classList.add('page-is-loading');
+        const finish = () => root.classList.remove('page-is-loading');
+        // A stalled resource must not keep the page covered indefinitely.
+        const fallback = setTimeout(finish, 12000);
+        window.addEventListener('load', async () => {
+            await document.fonts?.ready;
+            clearTimeout(fallback);
+            finish();
+        }, { once: true });
+    })();
+</script>
     <link rel="icon" href="images/icon.png" type="image/png">
     <link rel="preload" href="assets/fonts/source-serif-4-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,6 +58,7 @@
     <script type="module" src="assets/js/scrollbars.js"></script>
 </head>
 <body>
+    <div id="page-loading" role="status"><span>加载中</span></div>
     <!-- Adapted from Dimension by HTML5 UP (https://html5up.net/dimension), CC BY 3.0 (LICENSE.txt). -->
     <main class="site-layout">
         <header class="profile">

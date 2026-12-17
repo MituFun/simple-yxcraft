@@ -4,6 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    /* Keep the loading screen independent of the site's fonts and stylesheets. */
+    #page-loading {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        place-content: center;
+        justify-items: center;
+        gap: 16px;
+        background: #f6f4ee;
+        color: #272622;
+        font: 400 24px/1.4 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+    }
+
+    html.page-is-loading #page-loading {
+        display: grid;
+    }
+
+    #page-loading::after {
+        content: "";
+        width: 72px;
+        height: 1px;
+        background: linear-gradient(#545b3f, #545b3f) 0 0 / 24px 1px no-repeat #d6d2c6;
+        animation: page-loading-line 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes page-loading-line {
+        to { background-position: 100% 0; }
+    }
+</style>
+<script>
+    (() => {
+        const root = document.documentElement;
+        root.classList.add('page-is-loading');
+        const finish = () => root.classList.remove('page-is-loading');
+        // A stalled resource must not keep the page covered indefinitely.
+        const fallback = setTimeout(finish, 12000);
+        window.addEventListener('load', async () => {
+            await document.fonts?.ready;
+            clearTimeout(fallback);
+            finish();
+        }, { once: true });
+    })();
+</script>
     <title>Yuxin Craft 玩家统计报告</title>
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <link rel="icon" href="images/icon.png" type="image/png">
@@ -12,10 +57,11 @@
     <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="assets/css/stats.css">
     <script type="module" src="assets/js/scrollbars.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 </head>
 <body>
+    <div id="page-loading" role="status"><span>加载中</span></div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <main class="report">
     <header class="report-heading">
         <h1><span class="report-symbol">📊</span> Yuxin Craft <span class="report-title-detail">玩家统计报告</span> <span class="update-time">(更新于: 2026-06-24 10:20:29)</span></h1>
